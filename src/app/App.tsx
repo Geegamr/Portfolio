@@ -1,10 +1,9 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
-import { Preloader } from './components/Preloader'
 import { About } from './pages/About'
 import { Home } from './pages/Home'
 import { Work } from './pages/Work'
@@ -36,14 +35,15 @@ function ScrollManager() {
 
 function Pages() {
   const location = useLocation()
+  const reduced = useReducedMotion()
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.main
         key={location.pathname}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduced ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={reduced ? undefined : { opacity: 0 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
       >
         <Routes location={location}>
           <Route index element={<Home />} />
@@ -59,7 +59,6 @@ function Pages() {
 export function App() {
   return (
     <HashRouter>
-      <Preloader />
       <ScrollManager />
       <Nav />
       <Pages />

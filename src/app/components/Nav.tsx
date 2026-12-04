@@ -9,7 +9,7 @@ export function useLocalTime() {
   useEffect(() => {
     const tick = () => setTime(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: site.timezone }).format(new Date()))
     tick()
-    const id = window.setInterval(tick, 15_000)
+    const id = window.setInterval(tick, 30_000)
     return () => window.clearInterval(id)
   }, [])
   return time
@@ -35,25 +35,25 @@ export function Nav() {
     <NavLink
       key={to}
       to={to}
-      className={({ isActive }) => cx('link-draw text-[14px] transition-colors', isActive || (to !== '/' && location.pathname.startsWith(to)) ? 'text-fg' : 'text-muted hover:text-fg')}
+      className={({ isActive }) => cx('text-sm transition-colors', isActive || (to !== '/' && location.pathname.startsWith(to)) ? 'text-fg' : 'text-muted hover:text-fg')}
     >
       {label}
     </NavLink>
   )
 
   return (
-    <header className={cx('fixed inset-x-0 top-0 z-40 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]', hidden && '-translate-y-full')}>
+    <header className={cx('fixed inset-x-0 top-0 z-40 border-b border-line bg-bg transition-transform duration-300 ease-out', hidden && '-translate-y-full')}>
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="text-[15px] font-medium">
+        <Link to="/" className="text-base font-medium">
           {site.name}
         </Link>
         <nav className="flex items-center gap-6">
           {link('/#work', 'Work')}
           {link('/about', 'About')}
-          <a href={`mailto:${site.email}`} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
+          <a href={`mailto:${site.email}`} className="text-sm text-muted transition-colors hover:text-fg">
             Contact
           </a>
-          <span className="hidden whitespace-nowrap text-[13px] tabular-nums text-faint lg:inline">
+          <span className="meta hidden text-faint lg:inline">
             {site.location} {time}
           </span>
         </nav>

@@ -14,7 +14,6 @@ export const site = {
     { label: 'Instagram', href: 'https://www.instagram.com/575.gambler' },
     { label: 'CurseForge', href: 'https://www.curseforge.com/members/geegamr/projects' },
   ],
-  marquee: ['Desktop apps', 'Web tools', 'Rust and Tauri', 'Electron', 'Python', 'Game libraries'],
 }
 
 export interface Project {
@@ -25,13 +24,11 @@ export interface Project {
   year: string
   cover: string
   screenshots?: { src: string; label: string }[]
-  tint: string
   summary: string
   role: string[]
   deliverables: string[]
   link?: string
   body: string[]
-  size: 'large' | 'small'
 }
 
 export const projects: Project[] = [
@@ -41,8 +38,7 @@ export const projects: Project[] = [
     client: 'Self-initiated',
     category: 'Desktop app',
     year: '2026',
-    cover: '/images/offline-authenticator-real.png',
-    tint: 'hsl(222 47% 12%)',
+    cover: '/images/offline-authenticator-cover.png',
     summary: 'A desktop authenticator for people who want their two-factor codes without trusting a cloud account. Codes and recovery keys stay in an encrypted local vault.',
     role: ['Rust', 'Tauri', 'Design'],
     deliverables: ['Windows desktop app', 'TOTP engine', 'Encrypted vault', 'Imports from Aegis and Bitwarden'],
@@ -53,7 +49,6 @@ export const projects: Project[] = [
       'It makes codes from manual keys, authenticator links, QR images or a camera, and imports Aegis and Bitwarden exports plus Google transfer QR codes. Recovery codes live in separate named lists that remember which ones you have already spent, which is the part you actually need when a phone is gone.',
       'The vault is encrypted with a password before it is written, and there is no reset, by design. Backups are password-protected files you can restore into another vault. No telemetry, no network calls, no account.',
     ],
-    size: 'large',
   },
   {
     slug: 'craftdock',
@@ -69,7 +64,6 @@ export const projects: Project[] = [
       { src: '/images/craftdock-server.png', label: 'Minecraft server manager' },
       { src: '/images/craftdock-skins.png', label: 'Skin manager' },
     ],
-    tint: 'hsl(224 46% 13%)',
     summary: 'Minecraft files, packs, and test servers can end up scattered across folders and tools. CraftDock brings instances, modpacks, accounts, worlds, and server testing into one desktop launcher.',
     role: ['Electron', 'JavaScript', 'Design'],
     deliverables: ['Organized multi-instance launcher', 'Multi-account switching', 'Modrinth and CurseForge browsing and import/export', 'Synced worlds, resource packs and shaders', 'Built-in server manager', 'Direct Minecraft launch'],
@@ -80,7 +74,6 @@ export const projects: Project[] = [
       'Instances can install, browse, import and export modpacks from Modrinth and CurseForge. Multiple accounts are easy to switch between, and the built-in server manager makes creating servers and testing plugins quicker. Skin and cape changes are close at hand, and CraftDock launches Minecraft directly instead of handing off to the official launcher.',
       'CraftDock is built with Electron. The goal is one place to organize instances, switch accounts, explore modpacks and get a test server running without wrestling with files or bouncing between tools.',
     ],
-    size: 'small',
   },
   {
     slug: 'mgba-launcher',
@@ -89,7 +82,6 @@ export const projects: Project[] = [
     category: 'Desktop app',
     year: '2026',
     cover: '/images/mgba-launcher-real.png',
-    tint: 'hsl(220 48% 11%)',
     summary: 'A game library is easier to browse than a folder full of ROM files. This small Python launcher turns a ROM directory into a searchable shelf and matches artwork automatically.',
     role: ['Python', 'Tkinter', 'Pillow'],
     deliverables: ['Tile-based ROM library', 'Automatic icon matching', 'Search and sorting', 'Dark and light themes'],
@@ -100,7 +92,6 @@ export const projects: Project[] = [
       'It scans the ROM folder, lays games out as tiles and automatically looks for matching icons. Search, sorting and the option to show or hide titles make the collection easy to browse without handling files one by one.',
       'Built with Python, Tkinter and Pillow, the launcher supports dark and light themes and common image formats. When artwork is missing it can create a placeholder, so the shelf stays usable without extra file setup.',
     ],
-    size: 'large',
   },
 ]
 

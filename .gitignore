@@ -10,3 +10,4 @@ package-lock.json
 !.dev.vars.example
 .DS_Store
 *.log
+/freebuff-sites-build/
