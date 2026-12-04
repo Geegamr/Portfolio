@@ -78,14 +78,26 @@
     }
   }
   /* A neutral scrim for the hero type, taken from the page ramp so the scene
-     keeps its own light. */
+     keeps its own light. The portrait crop keeps the workbench in the lower half,
+     so phones darken from the top and wider screens darken from the left. */
   .hero-scrim {
     background: linear-gradient(
-      90deg,
-      hsl(38 9% 7% / 0.95) 0%,
-      hsl(38 9% 7% / 0.72) 46%,
-      hsl(38 9% 7% / 0) 78%
+      180deg,
+      hsl(38 9% 7% / 0.94) 0%,
+      hsl(38 9% 7% / 0.88) 48%,
+      hsl(38 9% 7% / 0.5) 58%,
+      hsl(38 9% 7% / 0) 72%
     );
+  }
+  @media (min-width: 640px) {
+    .hero-scrim {
+      background: linear-gradient(
+        90deg,
+        hsl(38 9% 7% / 0.95) 0%,
+        hsl(38 9% 7% / 0.72) 46%,
+        hsl(38 9% 7% / 0) 78%
+      );
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     html {

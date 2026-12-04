@@ -16,21 +16,28 @@ export function Home() {
   return (
     <>
       {/* Hero: the workbench, with the headline on its dark side */}
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-bg">
-        <motion.img
-          src={`${import.meta.env.BASE_URL}images/hero-workbench.jpg`}
-          alt="A workbench at night under a single task lamp, with a compact black desktop device, a cable and a closed laptop."
-          className="absolute inset-0 size-full object-cover"
+      <section className="relative isolate flex min-h-[100svh] items-start overflow-hidden bg-bg sm:items-center">
+        <motion.div
+          className="absolute inset-0"
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: reduced ? 0 : 1, ease }}
-        />
+        >
+          <picture>
+            <source media="(max-width: 639px)" srcSet={`${import.meta.env.BASE_URL}images/hero-workbench-portrait.jpg`} />
+            <img
+              src={`${import.meta.env.BASE_URL}images/hero-workbench.jpg`}
+              alt="A workbench at night under a single task lamp, with a compact black desktop device, a cable and a closed laptop."
+              className="size-full object-cover"
+            />
+          </picture>
+        </motion.div>
         <div aria-hidden className="hero-scrim absolute inset-0" />
-        <div className="relative mx-auto w-full max-w-[1400px] px-5 pt-24 sm:px-8">
+        <div className="relative mx-auto w-full max-w-[1400px] px-5 pt-20 sm:px-8 sm:pt-24">
           <motion.div initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.2, ease }} className="max-w-xl">
             <p className="meta text-faint">Desktop apps · Web tools · Open source</p>
             <h1 className="font-display mt-5 text-balance text-[clamp(40px,6.4vw,76px)] text-fg">Tools that stay on your machine.</h1>
-            <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted [@media(max-height:560px)]:hidden">
+            <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-muted sm:mt-6 sm:text-lg [@media(max-height:560px)]:hidden">
               I build small desktop tools: an offline authenticator, a Minecraft launcher and a game shelf for ROMs. Rust and TypeScript mostly, Python when a script is the honest answer.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
