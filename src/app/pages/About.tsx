@@ -13,7 +13,7 @@ export function About() {
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {site.socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} className="link-under inline-flex items-center gap-1 text-muted transition-colors hover:text-fg">
+                <a href={s.href} className="link-under inline-flex min-h-6 items-center gap-1 text-muted transition-colors hover:text-fg">
                   {s.label}
                   <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
                 </a>

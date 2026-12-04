@@ -103,7 +103,7 @@ export function Footer() {
                   {state === 'sending' ? 'Sending…' : 'Send project enquiry'}
                 </button>
                 {state === 'error' && (
-                  <div className="text-sm text-danger">
+                  <div role="alert" className="text-sm text-danger">
                     <p>{error}</p>
                     <a href={emailDraftUrl} className="link-under mt-2 inline-block text-fg">
                       If your email app didn’t open, open the draft manually.
@@ -119,7 +119,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {site.socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} className="link-under text-muted transition-colors hover:text-fg">
+                <a href={s.href} className="link-under inline-flex min-h-6 items-center text-muted transition-colors hover:text-fg">
                   {s.label}
                 </a>
               </li>

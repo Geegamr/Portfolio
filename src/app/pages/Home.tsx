@@ -30,7 +30,7 @@ export function Home() {
           <motion.div initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.2, ease }} className="max-w-xl">
             <p className="meta text-faint">Desktop apps · Web tools · Open source</p>
             <h1 className="font-display mt-5 text-balance text-[clamp(40px,6.4vw,76px)] text-fg">Tools that stay on your machine.</h1>
-            <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted">
+            <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted [@media(max-height:560px)]:hidden">
               I build small desktop tools: an offline authenticator, a Minecraft launcher and a game shelf for ROMs. Rust and TypeScript mostly, Python when a script is the honest answer.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -38,7 +38,7 @@ export function Home() {
                 Tell me what you’re building
                 <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
               </a>
-              <Link to="/#work" className="link-under text-sm font-medium text-fg">
+              <Link to="/#work" className="link-under inline-flex min-h-6 items-center text-sm font-medium text-fg">
                 See selected work
               </Link>
             </div>
@@ -60,7 +60,7 @@ export function Home() {
               </p>
             </Reveal>
             <Reveal delay={0.15} className="mt-7">
-              <Link to="/about" className="link-under inline-flex items-center gap-1.5 text-sm font-medium text-fg">
+              <Link to="/about" className="link-under inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-fg">
                 More about me
                 <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
               </Link>
@@ -86,7 +86,7 @@ export function Home() {
         <div className="mt-16 border-t border-line pt-10">
           <div className="flex items-end justify-between gap-4">
             <h3 className="font-display text-2xl text-fg sm:text-3xl">Minecraft mods</h3>
-            <a href="https://www.curseforge.com/members/geegamr/projects" target="_blank" rel="noreferrer" className="link-under shrink-0 text-sm text-muted transition-colors hover:text-fg">
+            <a href="https://www.curseforge.com/members/geegamr/projects" target="_blank" rel="noreferrer" className="link-under inline-flex min-h-6 shrink-0 items-center text-sm text-muted transition-colors hover:text-fg">
               All projects
             </a>
           </div>

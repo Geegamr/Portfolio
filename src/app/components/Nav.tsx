@@ -35,7 +35,7 @@ export function Nav() {
     <NavLink
       key={to}
       to={to}
-      className={({ isActive }) => cx('text-sm transition-colors', isActive || (to !== '/' && location.pathname.startsWith(to)) ? 'text-fg' : 'text-muted hover:text-fg')}
+      className={({ isActive }) => cx('inline-flex min-h-6 items-center text-sm transition-colors', isActive || (to !== '/' && location.pathname.startsWith(to)) ? 'text-fg' : 'text-muted hover:text-fg')}
     >
       {label}
     </NavLink>
@@ -50,7 +50,7 @@ export function Nav() {
         <nav className="flex items-center gap-6">
           {link('/#work', 'Work')}
           {link('/about', 'About')}
-          <a href={`mailto:${site.email}`} className="text-sm text-muted transition-colors hover:text-fg">
+          <a href={`mailto:${site.email}`} className="inline-flex min-h-6 items-center text-sm text-muted transition-colors hover:text-fg">
             Contact
           </a>
           <span className="meta hidden text-faint lg:inline">

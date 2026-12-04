@@ -35,7 +35,7 @@ export function Work() {
 
   return (
     <article className="mx-auto max-w-[1400px] px-5 pb-8 pt-28 sm:px-8 sm:pt-36">
-      <Link to="/#work" className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg">
+      <Link to="/#work" className="inline-flex min-h-6 items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg">
         <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} /> All work
       </Link>
 
@@ -128,7 +128,7 @@ export function Work() {
 
       <div className="mt-16 grid gap-12 lg:grid-cols-[320px_1fr] lg:gap-24">
         <Reveal>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 text-sm lg:grid-cols-1">
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-8 text-sm sm:grid-cols-2 lg:grid-cols-1">
             {[
               ['Client', project.client],
               ['Year', project.year],
@@ -142,7 +142,7 @@ export function Work() {
             ))}
             {project.link && (
               <div className="border-t border-line pt-3">
-                <a href={project.link} target="_blank" rel="noreferrer" className="link-under inline-flex items-center gap-1 text-sm font-medium text-fg">
+                <a href={project.link} target="_blank" rel="noreferrer" className="link-under inline-flex min-h-6 items-center gap-1 text-sm font-medium text-fg">
                   Source on GitHub
                   <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
                 </a>
